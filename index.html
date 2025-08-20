@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inspiration Academy – Science Coaching</title>
+  <meta name="description" content="Inspiration Academy – Coaching for Physics, Chemistry, Biology, Mathematics, and Computer Science." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1220; --card:#121a2c; --muted:#8fa0c1; --text:#e9f0ff; --brand:#4f8cff; --brand-2:#7cf7d4; --danger:#ff6b6b;
+      --shadow: 0 10px 25px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0; padding:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color:var(--text); background:linear-gradient(180deg,#060b18, #0b1220 30%, #0b1220)}
+    a{color:inherit; text-decoration:none}
+
+    /* Header */
+    .nav{position:sticky; top:0; z-index:50; backdrop-filter:saturate(1.2) blur(10px); background:rgba(11,18,32,.6); border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav-inner{max-width:1100px; margin:auto; display:flex; align-items:center; justify-content:space-between; padding:12px 18px}
+    .brand{display:flex; gap:10px; align-items:center}
+    .logo{width:38px; height:38px; background:radial-gradient(circle at 30% 30%, var(--brand-2), var(--brand)); border-radius:12px; box-shadow:var(--shadow)}
+    .title{font-weight:800; letter-spacing:.4px}
+    .menu{display:flex; gap:18px; align-items:center}
+    .menu a{opacity:.9}
+    .cta{background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#061022; padding:10px 14px; border-radius:12px; font-weight:700; box-shadow:var(--shadow)}
+    .burger{display:none; background:transparent; border:0; color:var(--text); font-size:22px}
+
+    /* Mobile menu */
+    .mobile{display:none; border-top:1px solid rgba(255,255,255,.06)}
+    .mobile a{display:block; padding:14px 18px}
+
+    /* Hero */
+    .hero{max-width:1100px; margin:28px auto 18px; padding:0 18px; display:grid; grid-template-columns:1.1fr .9fr; gap:26px; align-items:center}
+    .hero h1{font-size:clamp(28px,4.5vw,44px); line-height:1.15; margin:.2em 0}
+    .hero p{color:var(--muted)}
+    .hero-card{background:linear-gradient(180deg,#121a2c, #0f1727); border:1px solid rgba(255,255,255,.08); padding:18px; border-radius:var(--radius); box-shadow:var(--shadow)}
+    .badges{display:flex; gap:10px; flex-wrap:wrap}
+    .badge{background:rgba(255,255,255,.06); padding:8px 10px; border-radius:999px; font-size:12px}
+    .hero-illustration{border-radius:22px; min-height:240px; background:
+      radial-gradient(100px 100px at 20% 20%, rgba(127,255,212,.2), transparent 60%),
+      radial-gradient(200px 200px at 80% 30%, rgba(79,140,255,.25), transparent 60%),
+      linear-gradient(180deg,#0f1628,#0b1220);
+      border:1px solid rgba(255,255,255,.08); box-shadow:var(--shadow); position:relative}
+    .orbs{position:absolute; inset:0; display:grid; place-items:center}
+    .orb{width:120px; height:120px; border-radius:50%; background:radial-gradient(circle at 30% 30%, #aee, #58f); filter:blur(6px); opacity:.18; animation:float 6s ease-in-out infinite}
+    @keyframes float{50%{transform:translateY(-8px)}}
+
+    /* Sections */
+    section{max-width:1100px; margin:28px auto; padding:0 18px}
+    h2{font-size:clamp(22px,3.5vw,32px); margin:0 0 12px}
+    .grid{display:grid; gap:16px; grid-template-columns:repeat(4,1fr)}
+    .card{background:var(--card); border:1px solid rgba(255,255,255,.08); padding:16px; border-radius:16px; box-shadow:var(--shadow)}
+    .muted{color:var(--muted)}
+
+    /* Subjects */
+    .subject{display:flex; align-items:center; gap:12px}
+    .icon{width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,rgba(79,140,255,.35), rgba(124,247,212,.35)); display:grid; place-items:center; font-weight:800}
+
+    /* Tabs */
+    .tabs{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px}
+    .tab{padding:8px 12px; border-radius:999px; background:rgba(255,255,255,.06); cursor:pointer; border:1px solid transparent}
+    .tab.active{background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#061022; font-weight:700}
+
+    /* Timetable */
+    table{width:100%; border-collapse:collapse; overflow:hidden; border-radius:14px}
+    th, td{border-bottom:1px solid rgba(255,255,255,.06); padding:12px; text-align:left}
+    tr:hover td{background:rgba(255,255,255,.03)}
+
+    /* Notice board */
+    details{background:var(--card); border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:12px}
+    details+details{margin-top:12px}
+
+    /* Footer */
+    footer{padding:28px 18px; border-top:1px solid rgba(255,255,255,.06); color:var(--muted); text-align:center}
+
+    /* Responsiveness */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr; gap:18px}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:560px){
+      .menu{display:none}
+      .burger{display:block}
+      .mobile{display:none}
+      .grid{grid-template-columns:1fr}
+      th:nth-child(3), td:nth-child(3){display:none}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="title">Inspiration Academy</div>
+      </div>
+      <div class="menu" role="navigation" aria-label="Main">
+        <a href="#subjects">Subjects</a>
+        <a href="#resources">Resources</a>
+        <a href="#timetable">Timetable</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#enroll">Enroll Now</a>
+      </div>
+      <button class="burger" aria-label="Toggle menu" id="burger">☰</button>
+    </div>
+    <div class="mobile" id="mobileMenu">
+      <a href="#subjects">Subjects</a>
+      <a href="#resources">Resources</a>
+      <a href="#timetable">Timetable</a>
+      <a href="#contact">Contact</a>
+      <a class="cta" href="#enroll" style="display:inline-block; margin:12px 18px;">Enroll Now</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-card">
+      <div class="badges">
+        <span class="badge">Science Coaching</span>
+        <span class="badge">VI–XII • JEE • NEET</span>
+        <span class="badge">Online & Offline</span>
+      </div>
+      <h1>Master Physics, Chemistry, Biology, Maths & CS</h1>
+      <p>High‑quality notes, video lectures, quizzes, and a smart timetable — crafted for results. Join <strong>Inspiration Academy</strong> today.</p>
+      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap">
+        <a class="cta" href="#enroll">Join Classes</a>
+        <a class="tab" href="#resources">Browse Resources</a>
+      </div>
+    </div>
+    <div class="hero-illustration">
+      <div class="orbs"><div class="orb"></div></div>
+    </div>
+  </header>
+
+  <!-- SUBJECTS -->
+  <section id="subjects">
+    <h2>Subjects</h2>
+    <p class="muted">Click a subject to filter resources below.</p>
+    <div class="grid" id="subjectGrid"></div>
+  </section>
+
+  <!-- RESOURCES (Notes + Videos) -->
+  <section id="resources">
+    <h2>Resources</h2>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="notes">Notes (PDF)</button>
+      <button class="tab" data-tab="videos">Video Lectures</button>
+      <button class="tab" data-tab="quizzes">Quizzes</button>
+    </div>
+    <div id="tabContent" class="grid"></div>
+  </section>
+
+  <!-- TIMETABLE -->
+  <section id="timetable">
+    <h2>Weekly Timetable</h2>
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>Day</th><th>Subject</th><th>Time</th></tr>
+        </thead>
+        <tbody id="timetableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ANNOUNCEMENTS -->
+  <section id="announcements">
+    <h2>Announcements</h2>
+    <details open>
+      <summary><strong>Admissions open for NEET/JEE 2025</strong></summary>
+      <p class="muted">Batch starts 5 Sept • Limited seats • Early‑bird scholarships available.</p>
+    </details>
+    <details>
+      <summary><strong>Unit Test – Physics: Kinematics</strong></summary>
+      <p class="muted">Test on 28 Aug • Syllabus: Motion, Vectors • Duration: 1 hour.</p>
+    </details>
+  </section>
+
+  <!-- ENROLL / CONTACT -->
+  <section id="enroll">
+    <h2>Contact / Enroll</h2>
+    <div class="grid" style="grid-template-columns:1.2fr .8fr">
+      <form class="card" id="contactForm">
+        <label>Name<br><input required name="name" class="input" placeholder="Your name" /></label><br><br>
+        <label>Phone / WhatsApp<br><input required name="phone" class="input" placeholder="98765 43210" /></label><br><br>
+        <label>Interested Subject<br>
+          <select name="subject" class="input">
+            <option>Physics</option><option>Chemistry</option><option>Biology</option><option>Mathematics</option><option>Computer Science</option>
+          </select>
+        </label><br><br>
+        <button class="cta" type="submit">Submit Enquiry</button>
+        <p id="formMsg" class="muted" style="margin-top:10px"></p>
+      </form>
+      <div class="card">
+        <p style="margin:.2em 0 .8em">Visit us at:</p>
+        <p><strong>Inspiration Academy</strong><br>Science Coaching Institute<br>City Center, Your District</p>
+        <p class="muted">Call/WhatsApp: <a href="tel:+910000000000">+91 00000 00000</a><br>Email: <a href="mailto:info@inspiration.ac">info@inspiration.ac</a></p>
+        <iframe title="map" style="width:100%; height:220px; border:0; border-radius:14px" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=india&t=&z=5&ie=UTF8&iwloc=&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Inspiration Academy • All rights reserved
+  </footer>
+
+  <style>
+    /* simple inputs */
+    .input{width:100%; background:#0b1220; border:1px solid rgba(255,255,255,.12); color:var(--text); padding:10px 12px; border-radius:12px}
+    .input:focus{outline:2px solid var(--brand); border-color:transparent}
+  </style>
+
+  <script>
+    // Data: edit these arrays to add your real content
+    const SUBJECTS = [
+      { id:'physics', name:'Physics', icon:'Φ', color:'#7cf7d4' },
+      { id:'chemistry', name:'Chemistry', icon:'☿', color:'#7db2ff' },
+      { id:'biology', name:'Biology', icon:'🌿', color:'#a6ff9c' },
+      { id:'mathematics', name:'Mathematics', icon:'∑', color:'#ffd27e' },
+      { id:'cs', name:'Computer Science', icon:'</>', color:'#ff9cd2' },
+    ];
+
+    const NOTES = [
+      {subject:'physics', title:'Motion – Handwritten Notes (PDF)', url:'#'},
+      {subject:'physics', title:'Laws of Motion – Summary (PDF)', url:'#'},
+      {subject:'chemistry', title:'Chemical Reactions – Guide (PDF)', url:'#'},
+      {subject:'biology', title:'Cell Structure – Diagrams (PDF)', url:'#'},
+      {subject:'mathematics', title:'Trigonometry – Formulas (PDF)', url:'#'},
+      {subject:'cs', title:'Data Structures – Basics (PDF)', url:'#'},
+    ];
+
+    const VIDEOS = [
+      {subject:'physics', title:'Kinematics Lecture', url:'https://www.youtube.com/watch?v=dQw4w9WgXcQ'},
+      {subject:'chemistry', title:'Balancing Equations 101', url:'https://www.youtube.com'},
+      {subject:'biology', title:'Human Physiology – Intro', url:'https://www.youtube.com'},
+      {subject:'mathematics', title:'Algebra – Quadratics', url:'https://www.youtube.com'},
+      {subject:'cs', title:'Intro to Programming', url:'https://www.youtube.com'},
+    ];
+
+    const QUIZZES = [
+      {subject:'physics', title:'MCQ – Motion (10 Qs)', url:'#'},
+      {subject:'chemistry', title:'MCQ – Atoms (10 Qs)', url:'#'},
+      {subject:'biology', title:'MCQ – Cells (10 Qs)', url:'#'},
+      {subject:'mathematics', title:'MCQ – Algebra (10 Qs)', url:'#'},
+      {subject:'cs', title:'MCQ – Basics (10 Qs)', url:'#'},
+    ];
+
+    const TIMETABLE = [
+      {day:'Monday', subject:'Physics', time:'10:00 AM'},
+      {day:'Tuesday', subject:'Chemistry', time:'11:00 AM'},
+      {day:'Wednesday', subject:'Biology', time:'09:00 AM'},
+      {day:'Thursday', subject:'Mathematics', time:'02:00 PM'},
+      {day:'Friday', subject:'Computer Science', time:'03:00 PM'},
+    ];
+
+    // DOM helpers
+    const $ = sel => document.querySelector(sel);
+    const $$ = sel => Array.from(document.querySelectorAll(sel));
+
+    // Build subjects grid
+    const subjectGrid = $('#subjectGrid');
+    SUBJECTS.forEach(s => {
+      const card = document.createElement('button');
+      card.className = 'card subject';
+      card.setAttribute('data-subject', s.id);
+      card.innerHTML = `<div class="icon" style="background:linear-gradient(135deg, ${s.color}55, ${s.color}33)">${s.icon}</div>
+                        <div><div style="font-weight:700">${s.name}</div>
+                        <div class="muted" style="font-size:12px">Tap to filter</div></div>`;
+      card.addEventListener('click', ()=> filterBySubject(s.id));
+      subjectGrid.appendChild(card);
+    });
+
+    // Tabs
+    const tabs = $('#tabs');
+    const tabContent = $('#tabContent');
+    let activeTab = 'notes';
+
+    function renderTab(){
+      tabContent.innerHTML = '';
+      const list = activeTab==='notes' ? NOTES : activeTab==='videos' ? VIDEOS : QUIZZES;
+      if(list.length===0){
+        tabContent.innerHTML = '<div class="muted">No items yet. Check back soon.</div>';
+        return;
+      }
+      list.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'card';
+        el.innerHTML = `<div style="display:flex; justify-content:space-between; gap:10px; align-items:center">
+          <div>
+            <div style="font-weight:700; margin-bottom:6px">${item.title}</div>
+            <div class="muted" style="font-size:13px; text-transform:capitalize">${item.subject}</div>
+          </div>
+          <a class="cta" href="${item.url}" target="_blank" rel="noopener">Open</a>
+        </div>`;
+        tabContent.appendChild(el);
+      });
+    }
+
+    tabs.addEventListener('click', (e)=>{
+      if(e.target.classList.contains('tab')){
+        $$('.tab').forEach(t=>t.classList.remove('active'));
+        e.target.classList.add('active');
+        activeTab = e.target.dataset.tab;
+        renderTab();
+      }
+    });
+
+    function filterBySubject(sub){
+      const list = activeTab==='notes' ? NOTES : activeTab==='videos' ? VIDEOS : QUIZZES;
+      tabContent.innerHTML = '';
+      (list.filter(x => x.subject===sub)).forEach(item=>{
+        const el = document.createElement('div');
+        el.className = 'card';
+        el.innerHTML = `<div style="display:flex; justify-content:space-between; gap:10px; align-items:center">
+          <div>
+            <div style="font-weight:700; margin-bottom:6px">${item.title}</div>
+            <div class="muted" style="font-size:13px; text-transform:capitalize">${item.subject}</div>
+          </div>
+          <a class="cta" href="${item.url}" target="_blank" rel="noopener">Open</a>
+        </div>`;
+        tabContent.appendChild(el);
+      });
+      if(tabContent.children.length===0){
+        tabContent.innerHTML = '<div class="muted">No items for this subject yet.</div>';
+      }
+    }
+
+    // Timetable render
+    const tBody = $('#timetableBody');
+    TIMETABLE.forEach(r => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${r.day}</td><td>${r.subject}</td><td>${r.time}</td>`;
+      tBody.appendChild(tr);
+    });
+
+    // Contact form (demo only)
+    $('#contactForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const name = fd.get('name');
+      $('#formMsg').textContent = `Thanks, ${name}! We will contact you shortly on WhatsApp.`;
+      e.target.reset();
+    });
+
+    // Footer year
+    $('#year').textContent = new Date().getFullYear();
+
+    // Initial render
+    renderTab();
+
+    // Mobile menu
+    const burger = document.getElementById('burger');
+    const mobile = document.getElementById('mobileMenu');
+    burger.addEventListener('click', ()=>{
+      mobile.style.display = mobile.style.display === 'block' ? 'none' : 'block';
+    });
+  </script>
+</body>
+</html>
